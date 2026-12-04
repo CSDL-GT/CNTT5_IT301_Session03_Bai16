@@ -33,3 +33,12 @@ HÀM choose_count_v1(n, k):
         TRẢ VỀ helper(rem_n - 1, rem_k - 1) + helper(rem_n - 1, rem_k)
 
     TRẢ VỀ helper(n, k)
+
+HÀM choose_count_v2(n, k):
+    NẾU k < 0 HOẶC k > n THÌ TRẢ VỀ 0
+    NẾU k == 0 HOẶC k == n THÌ TRẢ VỀ 1
+    k <- min(k, n - k)
+    result <- 1
+    LẶP i TỪ 1 ĐẾN k:
+        result <- (result * (n - i + 1)) // i
+    TRẢ VỀ result
